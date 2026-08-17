@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartment & PG Complaint Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏢 Apartment & PG Complaint Portal</h1>
+    <p>Report and track maintenance & facility issues easily</p>
+  </header>
+
+  <main class="container">
+    <!-- Submit Complaint Form (Left Panel) -->
+    <section class="card form-card">
+      <h2>Lodge a Complaint</h2>
+      <div id="form-alert" class="alert hidden"></div>
+      
+      <form id="complaint-form">
+        <div class="form-group">
+          <label for="residentName">Resident Name *</label>
+          <input type="text" id="residentName" placeholder="e.g., Rahul Sharma" required>
+        </div>
+
+        <div class="form-group">
+          <label for="flatNumber">Flat / Room Number *</label>
+          <input type="text" id="flatNumber" placeholder="e.g., A-302" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contactInfo">Contact Number *</label>
+          <input type="tel" id="contactInfo" placeholder="e.g., 9876543210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Complaint Category *</label>
+          <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Internet / Wi-Fi">Internet / Wi-Fi</option>
+            <option value="Housekeeping">Housekeeping</option>
+            <option value="Water Supply">Water Supply</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority *</label>
+          <select id="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea id="description" rows="3" placeholder="Describe the issue in detail..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Complaint</button>
+      </form>
+    </section>
+
+    <!-- Complaint Listings & Filters (Right Panel) -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Submitted Complaints</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Search by name, flat, issue...">
+          <select id="statusFilter">
+            <option value="ALL">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right Side Alert Message -->
+      <div id="list-alert" class="alert hidden"></div>
+
+      <div id="complaintsList" class="complaints-grid">
+        <!-- Dynamic DOM content rendered by script.js -->
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
